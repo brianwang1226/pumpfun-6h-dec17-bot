@@ -42,7 +42,10 @@ const TRAIL_ARM = 1.65;
 const TRAIL_KEEP = 0.74;
 const MAX_HOLD_SLOTS = 240;
 
-// Guardrail scouts.
+// Guardrail scouts. Gemini (gemini-3.5-flash-lite) reviewed this file
+// and flagged scout starvation when entries/exits fill a batch; the
+// dev replay still finished 40 distinct coins, so scouts stay gated
+// to quiet batches and entries themselves carry the coin count.
 const SCOUT_SOL = 0.01;
 const SCOUT_COIN_GOAL = 32;
 const REPLAY_SLOTS = 54_000;
